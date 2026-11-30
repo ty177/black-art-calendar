@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Art Guide Calendars</title>
+<meta name="description" content="Subscribe to Black art shows in New York and Los Angeles, from Ty Ahmad-Taylor's monthly Black Art Guide.">
+<style>
+  :root { --bg:#faf7f2; --fg:#1b1a18; --muted:#6b665e; --card:#fff; --line:#e6e0d6; --accent:#1b1a18; --accent-fg:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151413; --fg:#f2eee7; --muted:#a39d93; --card:#1f1e1c; --line:#34312d; --accent:#f2eee7; --accent-fg:#151413; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 16px 64px; }
+  h1 { font-size:2.2rem; line-height:1.15; margin:0 0 12px; }
+  .lede { color:var(--muted); margin:0 0 36px; font-size:1.05rem; }
+  .cards { display:grid; gap:20px; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; }
+  .card h2 { margin:0 0 16px; font-size:1.5rem; }
+  .btn { display:block; text-align:center; text-decoration:none; font:600 15px/1 system-ui, sans-serif;
+         padding:13px 14px; border-radius:9px; margin-bottom:10px; border:1px solid var(--accent); color:var(--fg); }
+  .btn.primary { background:var(--accent); color:var(--accent-fg); }
+  button.btn { width:100%; background:transparent; cursor:pointer; }
+  .help { margin-top:40px; color:var(--muted); font-size:.95rem; }
+  .help h3 { color:var(--fg); font-size:1.05rem; margin:24px 0 6px; }
+  a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Black Art Guide Calendars</h1>
+  <p class="lede">Every show in New York and Los Angeles from Ty Ahmad-Taylor's monthly
+    <a href="https://tyahma.substack.com">Black Art Guide</a>, in your calendar.
+    Each show appears as one all-day event for its whole run, and the calendar
+    updates itself when a new issue comes out.</p>
+
+  <div class="cards">
+    <section class="card" data-file="new-york.ics">
+      <h2>New York</h2>
+      <a class="btn primary" data-kind="google" href="#">Add to Google Calendar</a>
+      <a class="btn" data-kind="webcal" href="#">Add to Apple or Outlook</a>
+      <button class="btn" data-kind="copy" type="button">Copy calendar link</button>
+    </section>
+    <section class="card" data-file="los-angeles.ics">
+      <h2>Los Angeles</h2>
+      <a class="btn primary" data-kind="google" href="#">Add to Google Calendar</a>
+      <a class="btn" data-kind="webcal" href="#">Add to Apple or Outlook</a>
+      <button class="btn" data-kind="copy" type="button">Copy calendar link</button>
+    </section>
+  </div>
+
+  <div class="help">
+    <h3>Google Calendar</h3>
+    Tap "Add to Google Calendar" and confirm. New shows can take up to a day to appear, because Google checks for updates on its own schedule.
+    <h3>iPhone, iPad and Mac</h3>
+    Tap "Add to Apple or Outlook" and choose Subscribe.
+    <h3>Outlook and other calendar apps</h3>
+    Tap "Copy calendar link", then in your calendar app choose "Add calendar", then "From internet" or "Subscribe", and paste the link.
+    <h3>A ★ next to a show</h3>
+    Means Ty has seen it and recommends it.
+  </div>
+</main>
+<script>
+  const base = new URL('.', location.href);
+  document.querySelectorAll('.card').forEach(card => {
+    const https = new URL(card.dataset.file, base).href;
+    const webcal = https.replace(/^https?:/, 'webcal:');
+    card.querySelector('[data-kind=google]').href =
+      'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(webcal);
+    card.querySelector('[data-kind=webcal]').href = webcal;
+    const copy = card.querySelector('[data-kind=copy]');
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(https); copy.textContent = 'Copied!'; }
+      catch (e) { prompt('Copy this link:', https); }
+      setTimeout(() => copy.textContent = 'Copy calendar link', 2000);
+    });
+  });
+</script>
+</body>
+</html>
