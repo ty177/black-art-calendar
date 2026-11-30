@@ -8,4 +8,418 @@ X-WR-CALDESC:Black art shows in New York, from Ty Ahmad-Taylor's monthly Bl
  ack Art Guide on Substack (tyahma.substack.com)
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:c50ab596e180e1cd5d64@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260626
+DTEND;VALUE=DATE:20260928
+SUMMARY:Pope.L: Certainly an Act: Works on Paper
+LOCATION:Drawing Center\, Soho\, New York
+DESCRIPTION:At Drawing Center (Soho)\nDates: 26 Jun–27 Sep\nShow details:
+  https://drawingcenter.org/exhibitions/certainly-an-act-pope-l\nFrom Ty Ah
+ mad-Taylor's Black Art Guide (September 2026 BAG): https://tyahma.substack
+ .com/p/september-2026-bag
+TRANSP:TRANSPARENT
+URL:https://drawingcenter.org/exhibitions/certainly-an-act-pope-l
+END:VEVENT
+BEGIN:VEVENT
+UID:36569c015f48df0ea757@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260705
+DTEND;VALUE=DATE:20270103
+SUMMARY:Architects of Liberation: Modernism in Western Africa
+LOCATION:MoMA\, Lower East Side\, New York
+DESCRIPTION:At MoMA (Lower East Side)\nDates: 5 Jul-2 Jan 2027\nShow detail
+ s: https://www.moma.org/calendar/exhibitions/5906\nFrom Ty Ahmad-Taylor's 
+ Black Art Guide (November 2026 BAG): https://tyahma.substack.com/p/novembe
+ r-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.moma.org/calendar/exhibitions/5906
+END:VEVENT
+BEGIN:VEVENT
+UID:d7eb8ef71f66226c7d45@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260908
+DTEND;VALUE=DATE:20261101
+SUMMARY:Marcus Jahmal: Booty
+LOCATION:Anton Kern\, East Side\, New York
+DESCRIPTION:At Anton Kern (East Side)\nDates: 8 Sep-31 Oct\nShow details: h
+ ttps://www.antonkerngallery.com/exhibitions/532-marcus-jahmal-booty/\nInst
+ agram: https://www.instagram.com/marcusjahmal/\nFrom Ty Ahmad-Taylor's Bla
+ ck Art Guide (October 2026 BAG): https://tyahma.substack.com/p/october-202
+ 6-bag
+TRANSP:TRANSPARENT
+URL:https://www.antonkerngallery.com/exhibitions/532-marcus-jahmal-booty/
+END:VEVENT
+BEGIN:VEVENT
+UID:e8710524fab1dc2edc4b@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260909
+DTEND;VALUE=DATE:20261025
+SUMMARY:Roméo Mivekannin: Porteurs de feu (Bearers of Fire)
+LOCATION:Southern Guild\, Tribeca\, New York
+DESCRIPTION:At Southern Guild (Tribeca)\nDates: 9 Sep-24 Oct\nShow details:
+  https://southernguild.com/exhibitions/porteurs-de-feu-bearers-of-fire\nIn
+ stagram: https://www.instagram.com/romeomivekannin/?hl=en\nFrom Ty Ahmad-T
+ aylor's Black Art Guide (September 2026 BAG): https://tyahma.substack.com/
+ p/september-2026-bag
+TRANSP:TRANSPARENT
+URL:https://southernguild.com/exhibitions/porteurs-de-feu-bearers-of-fire
+END:VEVENT
+BEGIN:VEVENT
+UID:b167b8126a2fda7cbaa0@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260910
+DTEND;VALUE=DATE:20261025
+SUMMARY:Deana Lawson: Solo show ★
+LOCATION:Gagosian Gallery\, 541 W 24th\, Chelsea\, New York
+DESCRIPTION:At Gagosian Gallery\, 541 W 24th (Chelsea)\nDates: 10 Sep-24 Oc
+ t\n★ Ty has seen this show and recommends it.\nShow details: https://gag
+ osian.com/exhibitions/2026/deana-lawson/\nFrom Ty Ahmad-Taylor's Black Art
+  Guide (October 2026 BAG): https://tyahma.substack.com/p/october-2026-bag
+TRANSP:TRANSPARENT
+URL:https://gagosian.com/exhibitions/2026/deana-lawson/
+END:VEVENT
+BEGIN:VEVENT
+UID:e780a691d29424355805@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260910
+DTEND;VALUE=DATE:20261018
+SUMMARY:George Rouy: Reprise
+LOCATION:Hauser & Wirth\, 22nd Street\, Chelsea\, New York
+DESCRIPTION:At Hauser & Wirth\, 22nd Street (Chelsea)\nDates: 10 Sep-17 Oct
+ \nNote: NEW\; not black\, but worth your time\nShow details: https://www.h
+ auserwirth.com/hauser-wirth-exhibitions/george-rouy-reprise/\nInstagram: h
+ ttps://www.instagram.com/georgerouy/?hl=en\nFrom Ty Ahmad-Taylor's Black A
+ rt Guide (September 2026 BAG): https://tyahma.substack.com/p/september-202
+ 6-bag
+TRANSP:TRANSPARENT
+URL:https://www.hauserwirth.com/hauser-wirth-exhibitions/george-rouy-repris
+ e/
+END:VEVENT
+BEGIN:VEVENT
+UID:df7c35fce4b9e763ff2a@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260910
+DTEND;VALUE=DATE:20261115
+SUMMARY:Norman Lewis: Jumping Jive
+LOCATION:Michael Rosenfeld Gallery\, Chelsea\, New York
+DESCRIPTION:At Michael Rosenfeld Gallery (Chelsea)\nDates: 10 Sep-14 Nov\nS
+ how details: https://michaelrosenfeld.com/exhibitions/norman-lewis-jumping
+ -jive\nInstagram: https://www.instagram.com/normanlewisofficial/\nFrom Ty 
+ Ahmad-Taylor's Black Art Guide (October 2026 BAG): https://tyahma.substack
+ .com/p/october-2026-bag
+TRANSP:TRANSPARENT
+URL:https://michaelrosenfeld.com/exhibitions/norman-lewis-jumping-jive
+END:VEVENT
+BEGIN:VEVENT
+UID:17c607973bf35078cfe4@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20261101
+SUMMARY:Anthony McCall: Solid Light\, 1973\, 2020\, 2026
+LOCATION:Sean Kelly\, New York\, Midtown\, New York
+DESCRIPTION:At Sean Kelly\, New York (Midtown)\nDates: 11 Sep-31 Oct\nNote:
+  NEW\; not black\, but worth your time\nFrom Ty Ahmad-Taylor's Black Art G
+ uide (September 2026 BAG): https://tyahma.substack.com/p/september-2026-ba
+ g
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cd33bca2de461ae2bd75@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20261101
+SUMMARY:Luke Agada: When the Center Holds
+LOCATION:Sean Kelly\, New York\, Midtown\, New York
+DESCRIPTION:At Sean Kelly\, New York (Midtown)\nDates: 11 Sep-31 Oct\nShow 
+ details: https://www.skny.com/exhibitions/luke-agada\nInstagram: https://w
+ ww.instagram.com/lukechidiagada/?hl=en\nFrom Ty Ahmad-Taylor's Black Art G
+ uide (September 2026 BAG): https://tyahma.substack.com/p/september-2026-ba
+ g
+TRANSP:TRANSPARENT
+URL:https://www.skny.com/exhibitions/luke-agada
+END:VEVENT
+BEGIN:VEVENT
+UID:01b93c6dca6ed285698e@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20261025
+SUMMARY:Torkwase Dyson: Seeing in Blue
+LOCATION:Pace NYC\, Chelsea\, New York
+DESCRIPTION:At Pace NYC (Chelsea)\nDates: 11 Sep-24 Oct\nShow details: http
+ s://www.pacegallery.com/exhibitions/torkwase-dyson-seeing-in-blue/\nInstag
+ ram: https://www.instagram.com/torkwasedyson/?hl=en\nFrom Ty Ahmad-Taylor'
+ s Black Art Guide (September 2026 BAG): https://tyahma.substack.com/p/sept
+ ember-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.pacegallery.com/exhibitions/torkwase-dyson-seeing-in-blue/
+END:VEVENT
+BEGIN:VEVENT
+UID:e28e411c4d939d5accb7@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260915
+DTEND;VALUE=DATE:20261025
+SUMMARY:Hiroshi Sugimoto: Solo Show
+LOCATION:Lisson Gallery\, NYC\, Chelsea\, New York
+DESCRIPTION:At Lisson Gallery\, NYC (Chelsea)\nDates: 15 Sep-24 Oct\nNote: 
+ NEW\; not black\, but worth your time\nInstagram: https://www.instagram.co
+ m/hiroshisugimotoart\nFrom Ty Ahmad-Taylor's Black Art Guide (September 20
+ 26 BAG): https://tyahma.substack.com/p/september-2026-bag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1f0f56c556bc4887e696@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260917
+DTEND;VALUE=DATE:20261115
+SUMMARY:James Perkins: Nonsites Revisited
+LOCATION:Hannah Traore Gallery\, Lower East Side\, New York
+DESCRIPTION:At Hannah Traore Gallery (Lower East Side)\nDates: 17 Sep-14 No
+ vember\nShow details: https://hannahtraoregallery.com/exhibition/nonsites-
+ revisited/\nInstagram: https://www.instagram.com/jamesperkinsstudio/\nFrom
+  Ty Ahmad-Taylor's Black Art Guide (November 2026 BAG): https://tyahma.sub
+ stack.com/p/november-2026-bag
+TRANSP:TRANSPARENT
+URL:https://hannahtraoregallery.com/exhibition/nonsites-revisited/
+END:VEVENT
+BEGIN:VEVENT
+UID:d8851cd2f8641ca81c1e@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260918
+DTEND;VALUE=DATE:20261108
+SUMMARY:Gordon Parks: Voices in the Mirror
+LOCATION:Jack Shainman\, Tribeca\, New York
+DESCRIPTION:At Jack Shainman (Tribeca)\nDates: 18 Sep-7 Nov\nShow details: 
+ https://jackshainman.com/exhibitions/gordon_parks_voices_in_the_mirror\nIn
+ stagram: https://www.instagram.com/gordonparksfoundation/?hl=en\nFrom Ty A
+ hmad-Taylor's Black Art Guide (September 2026 BAG): https://tyahma.substac
+ k.com/p/september-2026-bag
+TRANSP:TRANSPARENT
+URL:https://jackshainman.com/exhibitions/gordon_parks_voices_in_the_mirror
+END:VEVENT
+BEGIN:VEVENT
+UID:f7299443ef95d71ec7d5@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260924
+DTEND;VALUE=DATE:20270105
+SUMMARY:Arthur Jafa: I Am Tony
+LOCATION:New Museum\, Lower East Side\, New York
+DESCRIPTION:At New Museum (Lower East Side)\nDates: 24 Sep-4 Jan\nShow deta
+ ils: https://www.newmuseum.org/exhibition/arthur-jafa-i-am-tony/\nInstagra
+ m: https://www.instagram.com/anamibia/?hl=en\nFrom Ty Ahmad-Taylor's Black
+  Art Guide (September 2026 BAG): https://tyahma.substack.com/p/september-2
+ 026-bag
+TRANSP:TRANSPARENT
+URL:https://www.newmuseum.org/exhibition/arthur-jafa-i-am-tony/
+END:VEVENT
+BEGIN:VEVENT
+UID:d98e1d555392cc24127d@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260927
+DTEND;VALUE=DATE:20270614
+SUMMARY:Full Disclosure: The Edge of Information Design
+LOCATION:MoMA\, Midtown\, New York
+DESCRIPTION:At MoMA (Midtown)\nDates: 27 Sep–13 Jun\nNote: NEW\; Not blac
+ k\, but worth your time\nShow details: https://www.moma.org/calendar/exhib
+ itions/5926\nFrom Ty Ahmad-Taylor's Black Art Guide (October 2026 BAG): ht
+ tps://tyahma.substack.com/p/october-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.moma.org/calendar/exhibitions/5926
+END:VEVENT
+BEGIN:VEVENT
+UID:b37cb424055a0b3d75cb@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261026
+DTEND;VALUE=DATE:20270104
+SUMMARY:Group show Tone
+LOCATION:Studio Museum in Harlem\, Harlem\, New York
+DESCRIPTION:At Studio Museum in Harlem (Harlem)\nDates: through 3 Jan 2027\
+ nShow details: https://www.studiomuseum.org/exhibitions/tone\nFrom Ty Ahma
+ d-Taylor's Black Art Guide (December 2026 BAG): https://tyahma.substack.co
+ m/p/december-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.studiomuseum.org/exhibitions/tone
+END:VEVENT
+BEGIN:VEVENT
+UID:31888638729714571969@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261028
+DTEND;VALUE=DATE:20261220
+SUMMARY:JR: In the Making: La Caverne du Pont Neuf
+LOCATION:Perrotin NY\, Lower East Side\, New York
+DESCRIPTION:At Perrotin NY (Lower East Side)\nDates: 28 Oct-19 Dec\nNote: N
+ EW! Not black but worth your time\nInstagram: https://www.instagram.com/jr
+ /\nFrom Ty Ahmad-Taylor's Black Art Guide (November 2026 BAG): https://tya
+ hma.substack.com/p/november-2026-bag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:317a7902adf6e33fe2dc@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261029
+DTEND;VALUE=DATE:20261220
+SUMMARY:Mary Lovelace O’Neal: Requiem
+LOCATION:Boesky Gallery\, Chelsea\, New York
+DESCRIPTION:At Boesky Gallery (Chelsea)\nDates: 29 Oct-19 Dec\nFrom Ty Ahma
+ d-Taylor's Black Art Guide (November 2026 BAG): https://tyahma.substack.co
+ m/p/november-2026-bag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:6d99b7ff74c2592b0896@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261029
+DTEND;VALUE=DATE:20261213
+SUMMARY:Michaela Yearwood-Dan: A Woman of Will
+LOCATION:Boesky Gallery\, Chelsea\, New York
+DESCRIPTION:At Boesky Gallery (Chelsea)\nDates: 29 Oct-12 Dec\nInstagram: h
+ ttps://www.instagram.com/artistandgal/?hl=en\nFrom Ty Ahmad-Taylor's Black
+  Art Guide (November 2026 BAG): https://tyahma.substack.com/p/november-202
+ 6-bag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:d254ad47e0f94238d052@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261029
+DTEND;VALUE=DATE:20261213
+SUMMARY:Yoshitomo Nara: Solo show
+LOCATION:David Zwirner\, 537 West 20th Street and 533 West 19th Street loca
+ tions\, Chelsea\, New York
+DESCRIPTION:At David Zwirner\, 537 West 20th Street and 533 West 19th Stree
+ t locations (Chelsea)\nDates: 5 Nov-12 Dec\nNote: NEW! Not black\, but wor
+ th your time\nShow details: https://www.davidzwirner.com/exhibitions/2026/
+ yoshitomo-nara\nInstagram: https://www.instagram.com/michinara3/\nFrom Ty 
+ Ahmad-Taylor's Black Art Guide (November 2026 BAG): https://tyahma.substac
+ k.com/p/november-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.davidzwirner.com/exhibitions/2026/yoshitomo-nara
+END:VEVENT
+BEGIN:VEVENT
+UID:3543e43ddc27c654d109@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261103
+DTEND;VALUE=DATE:20270117
+SUMMARY:Rashid Johnson: Birthday Boys
+LOCATION:Hauser & Wirth\, Wooster St\, SoHo\, New York
+DESCRIPTION:At Hauser & Wirth\, Wooster St (SoHo)\nDates: 3 Nov-16 Jan\nSho
+ w details: https://www.hauserwirth.com/hauser-wirth-exhibitions/rashid-joh
+ nson-birthday-boys/\nInstagram: https://www.instagram.com/rashidjohnson/\n
+ From Ty Ahmad-Taylor's Black Art Guide (December 2026 BAG): https://tyahma
+ .substack.com/p/december-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.hauserwirth.com/hauser-wirth-exhibitions/rashid-johnson-bir
+ thday-boys/
+END:VEVENT
+BEGIN:VEVENT
+UID:c7d226488699a568a4e9@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261105
+DTEND;VALUE=DATE:20261220
+SUMMARY:Donyel Ivy-Royal: By the time the rain comes\, we will be home
+LOCATION:Jack Shainman Gallery\, 513 W 20th Street\, Chelsea\, New York
+DESCRIPTION:At Jack Shainman Gallery\, 513 W 20th Street (Chelsea)\nDates: 
+ 5 Nov-19 Dec\nInstagram: https://www.instagram.com/donyel.ivyroyal/\nFrom 
+ Ty Ahmad-Taylor's Black Art Guide (December 2026 BAG): https://tyahma.subs
+ tack.com/p/december-2026-bag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:2c2df9b0d03769e1e354@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261105
+DTEND;VALUE=DATE:20261220
+SUMMARY:Robert H. Colescott: Cairo
+LOCATION:Gladstone Gallery\, Chelsea\, New York
+DESCRIPTION:At Gladstone Gallery (Chelsea)\nDates: 5 Nov-19 Dec\nShow detai
+ ls: https://gladstonegallery.com/exhibit/robert-h-colescott-cairo/\nFrom T
+ y Ahmad-Taylor's Black Art Guide (December 2026 BAG): https://tyahma.subst
+ ack.com/p/december-2026-bag
+TRANSP:TRANSPARENT
+URL:https://gladstonegallery.com/exhibit/robert-h-colescott-cairo/
+END:VEVENT
+BEGIN:VEVENT
+UID:45a3fe4dcd8f2ed7ae66@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20270110
+SUMMARY:Amine El Gotaibi: Wind from the North
+LOCATION:Southern Guild\, Tribeca\, New York
+DESCRIPTION:At Southern Guild (Tribeca)\nDates: 6 Nov-9 Jan\nShow details: 
+ https://southernguild.com/exhibitions/wind-from-the-north\nInstagram: http
+ s://www.instagram.com/amine.elgotaibi/\nFrom Ty Ahmad-Taylor's Black Art G
+ uide (November 2026 BAG): https://tyahma.substack.com/p/november-2026-bag
+TRANSP:TRANSPARENT
+URL:https://southernguild.com/exhibitions/wind-from-the-north
+END:VEVENT
+BEGIN:VEVENT
+UID:cd40c098f179a6275a3a@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20270110
+SUMMARY:Chidy Wayne: Monomyths
+LOCATION:Southern Guild\, Tribeca\, New York
+DESCRIPTION:At Southern Guild (Tribeca)\nDates: 6 Nov-9 Jan\nInstagram: htt
+ ps://www.instagram.com/chidywayne/?hl=en\nFrom Ty Ahmad-Taylor's Black Art
+  Guide (November 2026 BAG): https://tyahma.substack.com/p/november-2026-ba
+ g
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:dbab55608ecd13e7f865@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261220
+SUMMARY:Jem Perucchini: Sospiro
+LOCATION:David Zwirner\, 52 Walker St\, Tribeca\, New York
+DESCRIPTION:At David Zwirner\, 52 Walker St (Tribeca)\nDates: 6 Nov-19 Dec\
+ nShow details: https://www.davidzwirner.com/exhibitions/2026/jem-perucchin
+ i\nInstagram: https://www.instagram.com/jemperucchini/\nFrom Ty Ahmad-Tayl
+ or's Black Art Guide (December 2026 BAG): https://tyahma.substack.com/p/de
+ cember-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.davidzwirner.com/exhibitions/2026/jem-perucchini
+END:VEVENT
+BEGIN:VEVENT
+UID:f737b90ddd69d254ac6f@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261224
+SUMMARY:Kehinde Wiley: What the Light Becomes
+LOCATION:Sean Kelly\, New York\, Midtown\, New York
+DESCRIPTION:At Sean Kelly\, New York (Midtown)\nDates: 6 Nov-23 Dec\nShow d
+ etails: https://www.skny.com/exhibitions/kehinde-wiley3\nInstagram: https:
+ //www.instagram.com/kehindewiley/?hl=en\nFrom Ty Ahmad-Taylor's Black Art 
+ Guide (November 2026 BAG): https://tyahma.substack.com/p/november-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.skny.com/exhibitions/kehinde-wiley3
+END:VEVENT
+BEGIN:VEVENT
+UID:d6580dc0cd0ca861c703@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261128
+DTEND;VALUE=DATE:20270907
+SUMMARY:Fred Wilson: Modern Spotlight
+LOCATION:MoMA PS1\, Queens\, New York
+DESCRIPTION:At MoMA PS1 (Queens)\nDates: 28 Nov-6 Sept 2027\nShow details: 
+ https://www.momaps1.org/en/programs/884-modern-spotlight-fred-wilson\nFrom
+  Ty Ahmad-Taylor's Black Art Guide (December 2026 BAG): https://tyahma.sub
+ stack.com/p/december-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.momaps1.org/en/programs/884-modern-spotlight-fred-wilson
+END:VEVENT
+BEGIN:VEVENT
+UID:78950e5cc64ea6023618@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20270104
+SUMMARY:Mark Bradford: Untitled (A–Z)
+LOCATION:Studio Museum in Harlem\, Harlem\, New York
+DESCRIPTION:At Studio Museum in Harlem (Harlem)\nDates: through 3 Jan 2027\
+ nInstagram: https://www.instagram.com/markbradfordart/?hl=en\nFrom Ty Ahma
+ d-Taylor's Black Art Guide (December 2026 BAG): https://tyahma.substack.co
+ m/p/december-2026-bag
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR

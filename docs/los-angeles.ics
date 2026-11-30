@@ -8,4 +8,263 @@ X-WR-CALDESC:Black art shows in Los Angeles, from Ty Ahmad-Taylor's monthly
   Black Art Guide on Substack (tyahma.substack.com)
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:962ae8157594e2af988d@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260913
+DTEND;VALUE=DATE:20270302
+SUMMARY:Doyle Lane: Master of Clay
+LOCATION:Huntington\, Pasadena/San Marino\, Los Angeles
+DESCRIPTION:At Huntington (Pasadena/San Marino)\nDates: 13 Sep-1 Mar\nH/T t
+ o Sally Hughes at David Kordansky\nShow details: https://www.huntington.or
+ g/exhibitions/doyle-lane\nFrom Ty Ahmad-Taylor's Black Art Guide (November
+  2026 BAG): https://tyahma.substack.com/p/november-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.huntington.org/exhibitions/doyle-lane
+END:VEVENT
+BEGIN:VEVENT
+UID:ba886d8d3747109bfbd1@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260918
+DTEND;VALUE=DATE:20261108
+SUMMARY:Oliver Lee Jackson: Form Follows Feeling
+LOCATION:Lisson Gallery LA\, Midtown\, Los Angeles
+DESCRIPTION:At Lisson Gallery LA (Midtown)\nDates: 18 Sep-7 Nov\nShow detai
+ ls: https://lisson.com/exhibitions/form-follows-feeling\nFrom Ty Ahmad-Tay
+ lor's Black Art Guide (November 2026 BAG): https://tyahma.substack.com/p/n
+ ovember-2026-bag
+TRANSP:TRANSPARENT
+URL:https://lisson.com/exhibitions/form-follows-feeling
+END:VEVENT
+BEGIN:VEVENT
+UID:5c8432cc10d372bfc720@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260918
+DTEND;VALUE=DATE:20261108
+SUMMARY:Paul Pfeiffer: Olympia
+LOCATION:Perrotin\, Midtown/Central LA\, Los Angeles
+DESCRIPTION:At Perrotin (Midtown/Central LA)\nDates: 18 Sep-7 Nov\nNote: NE
+ W\; not black\, but really worth your time\nShow details: https://www.perr
+ otin.com/en/events/olympia-2026-los-angeles\nInstagram: https://www.instag
+ ram.com/pmp2021/\nFrom Ty Ahmad-Taylor's Black Art Guide (September 2026 B
+ AG): https://tyahma.substack.com/p/september-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.perrotin.com/en/events/olympia-2026-los-angeles
+END:VEVENT
+BEGIN:VEVENT
+UID:0956c177df97bac5f71e@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20270208
+SUMMARY:Gê Viana: Solo show
+LOCATION:Hammer Museum\, Mid City\, Los Angeles
+DESCRIPTION:At Hammer Museum (Mid City)\nDates: 19 Sep-7 Feb 2027\nShow det
+ ails: https://hammer.ucla.edu/exhibitions/2026/hammer-projects-ge-viana\nI
+ nstagram: https://www.instagram.com/indiiloru/\nFrom Ty Ahmad-Taylor's Bla
+ ck Art Guide (December 2026 BAG): https://tyahma.substack.com/p/december-2
+ 026-bag
+TRANSP:TRANSPARENT
+URL:https://hammer.ucla.edu/exhibitions/2026/hammer-projects-ge-viana
+END:VEVENT
+BEGIN:VEVENT
+UID:04d6a79e76ffdd6dd297@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20261101
+SUMMARY:Roy DeCarava: the sound I saw
+LOCATION:David Zwirner\, Midtown/Central LA\, Los Angeles
+DESCRIPTION:At David Zwirner (Midtown/Central LA)\nDates: 19 Sep-31 Oct\nSh
+ ow details: https://www.davidzwirner.com/exhibitions/2026/roy-decarava-the
+ -sound-i-saw\nInstagram: https://www.instagram.com/decarava/\nFrom Ty Ahma
+ d-Taylor's Black Art Guide (September 2026 BAG): https://tyahma.substack.c
+ om/p/september-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.davidzwirner.com/exhibitions/2026/roy-decarava-the-sound-i-
+ saw
+END:VEVENT
+BEGIN:VEVENT
+UID:230bdc852df712a0cd2d@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260930
+DTEND;VALUE=DATE:20270118
+SUMMARY:Glenn Ligon: Sit So Your Back Isn’t Against The Door
+LOCATION:Hauser & Wirth DTLA\, East Side/DTLA\, Los Angeles
+DESCRIPTION:At Hauser & Wirth DTLA (East Side/DTLA)\nDates: 30 Sep-17 Jan\n
+ Instagram: https://www.instagram.com/glennligon/?hl=en\nFrom Ty Ahmad-Tayl
+ or's Black Art Guide (October 2026 BAG): https://tyahma.substack.com/p/oct
+ ober-2026-bag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:56a40a625719fa87c2bc@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20260930
+DTEND;VALUE=DATE:20270111
+SUMMARY:Jack Whitten: The Numinous
+LOCATION:Hauser & Wirth DTLA\, East Side/DTLA\, Los Angeles
+DESCRIPTION:At Hauser & Wirth DTLA (East Side/DTLA)\nDates: 30 Sep-10 Jan\n
+ Show details: https://www.hauserwirth.com/hauser-wirth-exhibitions/jack-wh
+ itten-the-numinous/\nFrom Ty Ahmad-Taylor's Black Art Guide (October 2026 
+ BAG): https://tyahma.substack.com/p/october-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.hauserwirth.com/hauser-wirth-exhibitions/jack-whitten-the-n
+ uminous/
+END:VEVENT
+BEGIN:VEVENT
+UID:e143f98455cba38ddd15@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261101
+SUMMARY:Kwame Brathwaite: You and I
+LOCATION:Philip Martin\, East Side/DTLA\, Los Angeles
+DESCRIPTION:At Philip Martin (East Side/DTLA)\nDates: 1-31 Oct\nFrom Ty Ahm
+ ad-Taylor's Black Art Guide (October 2026 BAG): https://tyahma.substack.co
+ m/p/october-2026-bag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cfc471e0d4a23ac3a4db@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20270301
+SUMMARY:Group show Crossing Boundaries: Contemporary African Diaspora Artis
+ ts
+LOCATION:CAAM\, Midtown\, Los Angeles
+DESCRIPTION:At CAAM (Midtown)\nDates: 15 Oct-28 Feb\nShow details: https://
+ caamuseum.org/exhibitions/crossing-boundaries\nFrom Ty Ahmad-Taylor's Blac
+ k Art Guide (November 2026 BAG): https://tyahma.substack.com/p/november-20
+ 26-bag
+TRANSP:TRANSPARENT
+URL:https://caamuseum.org/exhibitions/crossing-boundaries
+END:VEVENT
+BEGIN:VEVENT
+UID:875dbcf414d03866c62a@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261018
+DTEND;VALUE=DATE:20270125
+SUMMARY:Group show The Brockman Gallery: Los Angeles\, 1967–1990
+LOCATION:LACMA\, Midtown\, Los Angeles
+DESCRIPTION:At LACMA (Midtown)\nDates: 18 Oct-24 Jan 2027\nH/T to Sally Hug
+ hes at David Kordansky\nShow details: https://www.lacma.org/art/exhibition
+ /brockman-gallery-los-angeles-1967-1990\nFrom Ty Ahmad-Taylor's Black Art 
+ Guide (November 2026 BAG): https://tyahma.substack.com/p/november-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.lacma.org/art/exhibition/brockman-gallery-los-angeles-1967-
+ 1990
+END:VEVENT
+BEGIN:VEVENT
+UID:a77e00cf79f7824851f0@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261020
+DTEND;VALUE=DATE:20270228
+SUMMARY:Reggie Burrows Hodges: A Theater of Dreams
+LOCATION:CAAM Art & Practice\, 3401 W. 43rd Place Los Angeles\, Midtown\, L
+ os Angeles
+DESCRIPTION:At CAAM Art & Practice\, 3401 W. 43rd Place Los Angeles (Midtow
+ n)\nDates: 20 Oct-27 Feb\nShow details: https://caamuseum.org/exhibitions/
+ 2026/reggie-burrows-hodges-a-theater-of-dreams\nFrom Ty Ahmad-Taylor's Bla
+ ck Art Guide (October 2026 BAG): https://tyahma.substack.com/p/october-202
+ 6-bag
+TRANSP:TRANSPARENT
+URL:https://caamuseum.org/exhibitions/2026/reggie-burrows-hodges-a-theater-
+ of-dreams
+END:VEVENT
+BEGIN:VEVENT
+UID:debbba015d367f8dc987@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261106
+DTEND;VALUE=DATE:20261220
+SUMMARY:Sable Elyse Smith: SKY FENCE GROUND
+LOCATION:Regen Projects\, Hollywood\, Los Angeles
+DESCRIPTION:At Regen Projects (Hollywood)\nDates: 6 Nov-19 Dec\nShow detail
+ s: https://www.regenprojects.com/exhibitions/sable-elyse-smith2\nInstagram
+ : https://www.instagram.com/sable_elyse/\nFrom Ty Ahmad-Taylor's Black Art
+  Guide (December 2026 BAG): https://tyahma.substack.com/p/december-2026-ba
+ g
+TRANSP:TRANSPARENT
+URL:https://www.regenprojects.com/exhibitions/sable-elyse-smith2
+END:VEVENT
+BEGIN:VEVENT
+UID:0b160e821ad214dc3fce@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261220
+SUMMARY:Collins Obijiaku: Wherever You Are\, Remember Me
+LOCATION:Roberts Projects\, Mid City\, Los Angeles
+DESCRIPTION:At Roberts Projects (Mid City)\nDates: 7 Nov-19 Dec\nShow detai
+ ls: https://www.robertsprojectsla.com/exhibitions/collins-obijiaku3\nInsta
+ gram: https://www.instagram.com/collins_obijiaku/?hl=en\nFrom Ty Ahmad-Tay
+ lor's Black Art Guide (December 2026 BAG): https://tyahma.substack.com/p/d
+ ecember-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.robertsprojectsla.com/exhibitions/collins-obijiaku3
+END:VEVENT
+BEGIN:VEVENT
+UID:c92282cfb023da86d039@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261217
+SUMMARY:Abraham Lincoln Walker: After World\, 1980–1991
+LOCATION:David Kordansky Gallery\, Mid City\, Los Angeles
+DESCRIPTION:At David Kordansky Gallery (Mid City)\nDates: 13 Nov-16 Dec\nFr
+ om Ty Ahmad-Taylor's Black Art Guide (December 2026 BAG): https://tyahma.s
+ ubstack.com/p/december-2026-bag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:39fc29f4adb0b3687c64@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20270601
+SUMMARY:Paul R. Williams: Architect for Living
+LOCATION:LACMA Resnick Pavilion\, Midtown\, Los Angeles
+DESCRIPTION:At LACMA Resnick Pavilion (Midtown)\nDates: 15 Nov-31 May 2027\
+ nShow details: https://www.lacma.org/art/exhibition/paul-r-williams-archit
+ ect-living\nFrom Ty Ahmad-Taylor's Black Art Guide (November 2026 BAG): ht
+ tps://tyahma.substack.com/p/november-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.lacma.org/art/exhibition/paul-r-williams-architect-living
+END:VEVENT
+BEGIN:VEVENT
+UID:51f827bb1d4035220aae@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261117
+DTEND;VALUE=DATE:20270405
+SUMMARY:Fred Wilson: Reflections
+LOCATION:CAAM\, Midtown\, Los Angeles
+DESCRIPTION:At CAAM (Midtown)\nDates: 17 Nov-4 Apr\nShow details: https://c
+ aamuseum.org/exhibitions/2026/fred-wilson-reflections\nFrom Ty Ahmad-Taylo
+ r's Black Art Guide (November 2026 BAG): https://tyahma.substack.com/p/nov
+ ember-2026-bag
+TRANSP:TRANSPARENT
+URL:https://caamuseum.org/exhibitions/2026/fred-wilson-reflections
+END:VEVENT
+BEGIN:VEVENT
+UID:6c94dd712f1d725a954f@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261117
+DTEND;VALUE=DATE:20270405
+SUMMARY:Jamea Richmond-Edwards: Another World and Yet the Same
+LOCATION:CAAM\, Midtown\, Los Angeles
+DESCRIPTION:At CAAM (Midtown)\nDates: 17 Nov-4 Apr\nInstagram: https://www.
+ instagram.com/jamearichmondedwards/?hl=en\nFrom Ty Ahmad-Taylor's Black Ar
+ t Guide (November 2026 BAG): https://tyahma.substack.com/p/november-2026-b
+ ag
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:861b3b6b5e04bfe6d0bf@black-art-guide
+DTSTAMP:20261130T161632Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20270405
+SUMMARY:Group show Has the myth been shattered
+LOCATION:Broad\, East Side/DTLA\, Los Angeles
+DESCRIPTION:At Broad (East Side/DTLA)\nDates: 21 Nov-4 Apr 2027\nShow detai
+ ls: https://www.thebroad.org/art/collection-exhibitions/has-myth-been-shat
+ tered\nFrom Ty Ahmad-Taylor's Black Art Guide (November 2026 BAG): https:/
+ /tyahma.substack.com/p/november-2026-bag
+TRANSP:TRANSPARENT
+URL:https://www.thebroad.org/art/collection-exhibitions/has-myth-been-shatt
+ ered
+END:VEVENT
 END:VCALENDAR
