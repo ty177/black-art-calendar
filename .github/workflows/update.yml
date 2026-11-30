@@ -1,12 +1,10 @@
 name: Update calendars
 
 on:
-  schedule:
-    - cron: "23 */4 * * *"   # every 4 hours
   workflow_dispatch:          # "Run workflow" button
   push:
     branches: [main]
-    paths: ["bag_calendar.py", ".github/workflows/update.yml"]
+    paths: ["posts/**", "bag_calendar.py", ".github/workflows/update.yml"]
 
 permissions:
   contents: write
@@ -24,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install beautifulsoup4==4.12.3
-      - run: python bag_calendar.py
+      - run: python bag_calendar.py --offline   # Substack blocks GitHub's servers; new posts are added to posts/
       - name: Save changes
         run: |
           git config user.name "calendar-bot"
