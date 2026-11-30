@@ -1,0 +1,11 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Black Art Guide//Show Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Black Art Guide: Los Angeles
+X-WR-CALDESC:Black art shows in Los Angeles, from Ty Ahmad-Taylor's monthly
+  Black Art Guide on Substack (tyahma.substack.com)
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+END:VCALENDAR
