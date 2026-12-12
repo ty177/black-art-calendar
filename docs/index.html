@@ -38,26 +38,37 @@
   .todaybtn { border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:999px; padding:9px 14px; font:600 14px/1 system-ui, sans-serif; cursor:pointer; }
 
   /* month grid */
-  .grid { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card); }
-  .dow { display:grid; grid-template-columns:repeat(7, 1fr); background:var(--soft); font:600 12px/1 system-ui, sans-serif; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
-  .dow div { padding:9px 8px; }
-  .week { display:grid; grid-template-columns:repeat(7, 1fr); border-top:1px solid var(--line); }
-  .day { border-left:1px solid var(--line); padding:6px 6px 8px; min-height:104px; min-width:0; }
-  .day:first-child { border-left:0; }
-  .day.out { background:var(--soft); }
-  .day.out .num { opacity:.5; }
-  .num { font:13px/1 system-ui, sans-serif; color:var(--muted); display:inline-block; margin-bottom:5px; }
-  .day.today .num { background:var(--accent); color:var(--accent-fg); border-radius:999px; padding:3px 6px; }
-  .chip { display:block; width:100%; margin:0 0 3px; border:0; border-radius:5px; padding:3px 6px; font:600 12px/1.3 system-ui, sans-serif;
-          text-align:left; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .chip.ny { background:var(--ny-bg); color:var(--ny); }
-  .chip.la { background:var(--la-bg); color:var(--la); }
-  .chip.closes { background:transparent; box-shadow:inset 0 0 0 1px currentColor; }
-  .chip.ny.closes { color:var(--ny); } .chip.la.closes { color:var(--la); }
-  .chip:focus-visible { outline:2px solid var(--fg); }
-  .more { font:600 12px/1.3 system-ui, sans-serif; color:var(--muted); background:none; border:0; padding:2px 6px; cursor:pointer; }
-  .legend { display:flex; flex-wrap:wrap; gap:8px 16px; margin:10px 2px 0; font:13px/1.4 system-ui, sans-serif; color:var(--muted); align-items:center; }
-  .legend .chip { display:inline-block; width:auto; margin:0; cursor:default; }
+  .tl { border:1px solid var(--line); border-radius:12px; background:var(--card); overflow:hidden; }
+  .tl-row { display:grid; grid-template-columns:minmax(170px, 260px) 1fr; border-top:1px solid var(--line); align-items:center; }
+  .tl-row.head { border-top:0; background:var(--soft); }
+  .tl-label { padding:8px 12px; min-width:0; text-align:left; background:none; border:0; color:var(--fg); cursor:pointer; font:inherit; }
+  .tl-label .t { display:block; font:600 13px/1.3 system-ui, sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tl-label .v { display:block; font:12px/1.3 system-ui, sans-serif; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tl-track { position:relative; display:grid; height:100%; min-height:44px; align-items:center; }
+  .tl-days { position:absolute; inset:0; display:grid; pointer-events:none; }
+  .tl-days span { border-left:1px solid var(--line); }
+  .tl-days span.we { background:var(--soft); }
+  .tl-days span.today { background:color-mix(in srgb, var(--fg) 12%, transparent); }
+  .tl-head { display:grid; font:600 11px/1 system-ui, sans-serif; color:var(--muted); }
+  .tl-head span { text-align:center; padding:9px 0; border-left:1px solid var(--line); }
+  .tl-head span.today { color:var(--accent-fg); background:var(--accent); }
+  .tl-city { padding:10px 12px; font:700 12px/1 system-ui, sans-serif; text-transform:uppercase; letter-spacing:.05em; border-top:1px solid var(--line); }
+  .tl-city.ny { color:var(--ny); } .tl-city.la { color:var(--la); }
+  .tl-bar { position:relative; height:22px; border-radius:6px; border:0; cursor:pointer; padding:0 8px; text-align:left;
+            font:600 11px/22px system-ui, sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0 1px; }
+  .tl-bar.ny { background:var(--ny); color:#fff; } .tl-bar.la { background:var(--la); color:#fff; }
+  @media (prefers-color-scheme: dark) { .tl-bar.ny, .tl-bar.la { color:#151413; } }
+  .tl-bar.cont-l { border-top-left-radius:0; border-bottom-left-radius:0; margin-left:0; }
+  .tl-bar.cont-r { border-top-right-radius:0; border-bottom-right-radius:0; margin-right:0; }
+  .tl-bar:focus-visible, .tl-label:focus-visible { outline:2px solid var(--fg); }
+  @media (max-width: 720px) {
+    .tl-row { grid-template-columns:1fr; }
+    .tl-row.head .tl-label { display:none; }
+    .tl-label { padding:8px 10px 2px; }
+    .tl-track { min-height:30px; padding-bottom:6px; }
+    .tl-head span { font-size:9px; padding:7px 0; }
+    .tl-head span:nth-child(even):not(.today) { color:transparent; }
+  }
   /* list */
   .list h3 { font-size:1.2rem; margin:28px 0 10px; }
   .list h3:first-child { margin-top:28px; }
@@ -171,8 +182,7 @@
   let cur = new Date(today.getFullYear(), today.getMonth(), 1);
 
   try { const s = localStorage.getItem('bag-city'); if (s) city = s; } catch (e) {}
-  if (window.matchMedia('(max-width: 600px)').matches) mode = 'list';
-
+  
   const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const fmt = d => d.getDate() + ' ' + SHORT[d.getMonth()] + (d.getFullYear() !== today.getFullYear() ? ' ' + d.getFullYear() : '');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -201,31 +211,33 @@
   function renderMonth() {
     const first = new Date(cur.getFullYear(), cur.getMonth(), 1);
     const last = new Date(cur.getFullYear(), cur.getMonth() + 1, 0);
-    const start = new Date(first.getFullYear(), first.getMonth(), 1 - first.getDay());
-    const list = visible();
-    const chip = (s, kind) => '<button type="button" class="chip ' + cls(s) + (kind === 'closes' ? ' closes' : '') + '" data-i="' + s._i +
-      '" title="' + esc((kind === 'closes' ? 'Last day: ' : 'Opens: ') + s.title + ' · ' + (s.venue || s.city)) + '">' +
-      esc(s.title) + (s.stars ? ' ★' : '') + '</button>';
-    let html = '<div class="grid ui"><div class="dow">' + DOW.map(d => '<div>' + d + '</div>').join('') + '</div>';
-    for (let w = new Date(start); w <= last; w = new Date(w.getFullYear(), w.getMonth(), w.getDate() + 7)) {
-      html += '<div class="week">';
-      for (let i = 0; i < 7; i++) {
-        const d = new Date(w.getFullYear(), w.getMonth(), w.getDate() + i);
-        const opens = list.filter(s => s.start_known !== false && +s._s === +d);
-        const closes = list.filter(s => !s.open_end && +s._e === +d && +s._s !== +d);
-        const items = opens.map(s => chip(s, 'opens')).concat(closes.map(s => chip(s, 'closes')));
-        const c = 'day' + (d.getMonth() !== cur.getMonth() ? ' out' : '') + (+d === +today ? ' today' : '');
-        html += '<div class="' + c + '"><span class="num">' + d.getDate() + '</span>' + items.slice(0, 3).join('') +
-          (items.length > 3 ? '<button type="button" class="more" data-more="1">+' + (items.length - 3) + ' more</button>' : '') + '</div>';
-      }
-      html += '</div>';
-    }
-    html += '</div><div class="legend ui"><span class="chip ny">Opens</span><span class="chip ny closes">Last day</span>' +
-      '<span>Tap a show for details. Everything on view this month is listed below.</span></div>';
+    const n = last.getDate();
+    const cols = 'grid-template-columns:repeat(' + n + ', 1fr)';
+    const dayCls = d => { const x = new Date(cur.getFullYear(), cur.getMonth(), d);
+      return (+x === +today ? 'today' : (x.getDay() === 0 || x.getDay() === 6 ? 'we' : '')); };
+    let bg = '', head = '';
+    for (let d = 1; d <= n; d++) { bg += '<span class="' + dayCls(d) + '"></span>'; head += '<span class="' + (dayCls(d) === 'today' ? 'today' : '') + '">' + d + '</span>'; }
+    const list = visible().filter(s => s._s <= last && s._e >= first)
+      .sort((a, b) => a._s - b._s || a._e - b._e);
+    let html = '<div class="tl ui"><div class="tl-row head"><div class="tl-label"><span class="v">' + list.length + ' shows on view</span></div>' +
+      '<div class="tl-head" style="' + cols + '">' + head + '</div></div>';
+    ['New York', 'Los Angeles'].forEach(c => {
+      const rows = list.filter(s => s.city === c);
+      if (!rows.length) return;
+      if (city === 'all') html += '<div class="tl-city ' + (c === 'New York' ? 'ny' : 'la') + '">' + c + '</div>';
+      rows.forEach(s => {
+        const a = s._s < first ? 1 : s._s.getDate(), b = s._e > last ? n : s._e.getDate();
+        const bc = 'tl-bar ' + cls(s) + (s._s < first ? ' cont-l' : '') + (s._e > last ? ' cont-r' : '');
+        html += '<div class="tl-row"><button type="button" class="tl-label" data-i="' + s._i + '"><span class="t">' + esc(s.title) + (s.stars ? ' ★' : '') +
+          '</span><span class="v">' + esc([s.venue, s.hood].filter(Boolean).join(', ')) + '</span></button>' +
+          '<div class="tl-track" style="' + cols + '"><div class="tl-days" style="' + cols + '">' + bg + '</div>' +
+          '<button type="button" class="' + bc + '" data-i="' + s._i + '" style="grid-column:' + a + ' / ' + (b + 1) + '" title="' + esc(s.title + ' · ' + datesText(s)) + '">' +
+          esc(datesText(s)) + '</button></div></div>';
+      });
+    });
+    html += '</div>';
+    if (!list.length) html += '<p class="empty">No shows listed for this month yet.</p>';
     view.innerHTML = html;
-    const below = document.createElement('div');
-    view.appendChild(below);
-    renderList(below);
   }
 
   function card(s, flag) {
