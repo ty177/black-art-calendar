@@ -378,7 +378,7 @@ def build_ics(city_key, shows, stamp):
         "PRODID:-//Black Art Guide//Show Calendar//EN",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
-        f"X-WR-CALNAME:Black Art Guide: {city['name']}",
+        f"X-WR-CALNAME:Black Art Guide calendar: {city['name']}",
         f"X-WR-CALDESC:Black art shows in {city['name']}, from Ty Ahmad-Taylor's "
         "monthly Black Art Guide on Substack (tyahma.substack.com)",
         "REFRESH-INTERVAL;VALUE=DURATION:PT6H",
@@ -440,6 +440,26 @@ def main():
                 continue
         path.write_bytes(new_ics.encode("utf-8"))
         print(f"{city['name']}: {len(city_shows)} shows")
+
+    export = []
+    for s in sorted(shows, key=lambda s: (s["start"], s["title"])):
+        export.append({
+            "city": CITIES[s["city"]]["name"], "title": s["title"],
+            "venue": s["venue"], "hood": s["hood"],
+            "start": s["start"].isoformat(),
+            "end": (s["end"] or s["start"]).isoformat(),
+            "start_known": s["start_known"],
+            "open_end": s["open_end"], "stars": s["stars"],
+            "tags": [t for t in s["tags"]
+                     if not re.fullmatch(r"new[\s!\-ish]*", t, re.I)],
+            "note": s["note"], "show_link": s["show_link"],
+            "instagram": s["instagram"], "post_title": s["post_title"],
+            "post_link": s["post_link"],
+        })
+    new_json = json.dumps(export, ensure_ascii=False, indent=1)
+    jpath = DOCS_DIR / "shows.json"
+    if not jpath.exists() or jpath.read_text(encoding="utf-8") != new_json:
+        jpath.write_text(new_json, encoding="utf-8")
 
     report = ["Lines in the New York and Los Angeles sections that had no dates",
               "and were left out of the calendars:", ""] + problems

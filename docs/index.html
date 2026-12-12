@@ -3,79 +3,309 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Black Art Guide Calendars</title>
-<meta name="description" content="Subscribe to Black art shows in New York and Los Angeles, from Ty Ahmad-Taylor's monthly Black Art Guide.">
+<title>Black Art Guide calendar</title>
+<meta name="description" content="Black art shows in New York and Los Angeles, from Ty Ahmad-Taylor's monthly Black Art Guide. Browse the calendar or subscribe in Google, Apple or Outlook Calendar.">
+<meta property="og:title" content="Black Art Guide calendar">
+<meta property="og:description" content="Black art shows in New York and Los Angeles, from Ty Ahmad-Taylor's monthly Black Art Guide.">
 <style>
-  :root { --bg:#faf7f2; --fg:#1b1a18; --muted:#6b665e; --card:#fff; --line:#e6e0d6; --accent:#1b1a18; --accent-fg:#fff; }
+  :root {
+    --bg:#faf7f2; --fg:#1b1a18; --muted:#6b665e; --card:#fff; --line:#e6e0d6; --soft:#f1ece3;
+    --accent:#1b1a18; --accent-fg:#fff;
+    --ny:#b4462f; --ny-bg:#f6e4de; --la:#2f6f8f; --la-bg:#dcebf2;
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#151413; --fg:#f2eee7; --muted:#a39d93; --card:#1f1e1c; --line:#34312d; --accent:#f2eee7; --accent-fg:#151413; }
+    :root {
+      --bg:#151413; --fg:#f2eee7; --muted:#a39d93; --card:#1f1e1c; --line:#34312d; --soft:#262422;
+      --accent:#f2eee7; --accent-fg:#151413;
+      --ny:#ec8a72; --ny-bg:#3a2520; --la:#7fbfdc; --la-bg:#1d313b;
+    }
   }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 Georgia, "Times New Roman", serif; }
-  main { max-width:760px; margin:0 auto; padding:48px 16px 64px; }
-  h1 { font-size:2.2rem; line-height:1.15; margin:0 0 12px; }
-  .lede { color:var(--muted); margin:0 0 36px; font-size:1.05rem; }
-  .cards { display:grid; gap:20px; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px; }
-  .card h2 { margin:0 0 16px; font-size:1.5rem; }
-  .btn { display:block; text-align:center; text-decoration:none; font:600 15px/1 system-ui, sans-serif;
-         padding:13px 14px; border-radius:9px; margin-bottom:10px; border:1px solid var(--accent); color:var(--fg); }
-  .btn.primary { background:var(--accent); color:var(--accent-fg); }
-  button.btn { width:100%; background:transparent; cursor:pointer; }
-  .help { margin-top:40px; color:var(--muted); font-size:.95rem; }
-  .help h3 { color:var(--fg); font-size:1.05rem; margin:24px 0 6px; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 Georgia, "Times New Roman", serif; }
   a { color:inherit; }
+  .wrap { max-width:1120px; margin:0 auto; padding:40px 16px 64px; }
+  header h1 { font-size:clamp(2rem, 5vw, 3rem); line-height:1.1; margin:0 0 10px; letter-spacing:-.01em; }
+  .lede { color:var(--muted); margin:0 0 28px; max-width:680px; font-size:1.05rem; }
+  .ui { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  .toolbar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:3px; background:var(--card); }
+  .seg button { border:0; background:transparent; color:var(--fg); font:600 14px/1 system-ui, sans-serif; padding:9px 14px; border-radius:999px; cursor:pointer; }
+  .seg button[aria-pressed=true] { background:var(--accent); color:var(--accent-fg); }
+  .monthnav { display:flex; align-items:center; gap:8px; }
+  .monthnav h2 { font-size:1.4rem; margin:0; min-width:190px; text-align:center; }
+  .iconbtn { width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:18px; cursor:pointer; }
+  .todaybtn { border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:999px; padding:9px 14px; font:600 14px/1 system-ui, sans-serif; cursor:pointer; }
+
+  /* month grid */
+  .grid { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--card); }
+  .dow { display:grid; grid-template-columns:repeat(7, 1fr); background:var(--soft); font:600 12px/1 system-ui, sans-serif; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .dow div { padding:9px 8px; }
+  .week { display:grid; grid-template-columns:repeat(7, 1fr); border-top:1px solid var(--line); }
+  .day { border-left:1px solid var(--line); padding:6px 6px 8px; min-height:104px; min-width:0; }
+  .day:first-child { border-left:0; }
+  .day.out { background:var(--soft); }
+  .day.out .num { opacity:.5; }
+  .num { font:13px/1 system-ui, sans-serif; color:var(--muted); display:inline-block; margin-bottom:5px; }
+  .day.today .num { background:var(--accent); color:var(--accent-fg); border-radius:999px; padding:3px 6px; }
+  .chip { display:block; width:100%; margin:0 0 3px; border:0; border-radius:5px; padding:3px 6px; font:600 12px/1.3 system-ui, sans-serif;
+          text-align:left; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .chip.ny { background:var(--ny-bg); color:var(--ny); }
+  .chip.la { background:var(--la-bg); color:var(--la); }
+  .chip.closes { background:transparent; box-shadow:inset 0 0 0 1px currentColor; }
+  .chip.ny.closes { color:var(--ny); } .chip.la.closes { color:var(--la); }
+  .chip:focus-visible { outline:2px solid var(--fg); }
+  .more { font:600 12px/1.3 system-ui, sans-serif; color:var(--muted); background:none; border:0; padding:2px 6px; cursor:pointer; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 16px; margin:10px 2px 0; font:13px/1.4 system-ui, sans-serif; color:var(--muted); align-items:center; }
+  .legend .chip { display:inline-block; width:auto; margin:0; cursor:default; }
+  /* list */
+  .list h3 { font-size:1.2rem; margin:28px 0 10px; }
+  .list h3:first-child { margin-top:28px; }
+  .show { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:10px; display:grid; gap:4px; cursor:pointer; text-align:left; width:100%; color:var(--fg); font:inherit; }
+  .show .t { font-size:1.08rem; font-weight:bold; }
+  .meta { font:14px/1.4 system-ui, sans-serif; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; }
+  .pill { font:700 11px/1 system-ui, sans-serif; text-transform:uppercase; letter-spacing:.04em; padding:5px 7px; border-radius:999px; }
+  .pill.ny { background:var(--ny-bg); color:var(--ny); }
+  .pill.la { background:var(--la-bg); color:var(--la); }
+  .pill.flag { background:var(--soft); color:var(--fg); }
+  .empty { color:var(--muted); padding:24px 0; }
+
+  /* subscribe */
+  .sub { margin-top:48px; }
+  .sub h2 { font-size:1.6rem; margin:0 0 6px; }
+  .cards { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); margin-top:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .card h3 { margin:0 0 14px; font-size:1.3rem; }
+  .btn { display:block; text-align:center; text-decoration:none; font:600 15px/1 system-ui, sans-serif; padding:13px 14px; border-radius:9px; margin-bottom:10px; border:1px solid var(--accent); color:var(--fg); background:transparent; width:100%; cursor:pointer; }
+  .btn.primary { background:var(--accent); color:var(--accent-fg); }
+  .help { color:var(--muted); font-size:.95rem; margin-top:20px; }
+  footer { margin-top:48px; color:var(--muted); font-size:.95rem; border-top:1px solid var(--line); padding-top:20px; }
+
+  /* detail dialog */
+  dialog { border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--fg); max-width:520px; width:calc(100% - 32px); padding:24px; }
+  dialog::backdrop { background:rgba(0,0,0,.45); }
+  dialog h3 { margin:6px 0 8px; font-size:1.4rem; line-height:1.2; }
+  dialog p { margin:8px 0; }
+  dialog .links a { display:inline-block; margin:6px 14px 0 0; font:600 14px/1.4 system-ui, sans-serif; }
+  dialog .close { float:right; }
+
+  @media (max-width: 720px) {
+    .monthnav h2 { min-width:0; font-size:1.2rem; }
+    .day { min-height:64px; padding:4px 2px; }
+    .chip { font-size:10px; padding:2px 3px; }
+    .dow div { padding:8px 4px; font-size:10px; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Black Art Guide Calendars</h1>
-  <p class="lede">Every show in New York and Los Angeles from Ty Ahmad-Taylor's monthly
-    <a href="https://tyahma.substack.com">Black Art Guide</a>, in your calendar.
-    Each show appears as one all-day event for its whole run, and the calendar
-    updates itself when a new issue comes out.</p>
+<div class="wrap">
+  <header>
+    <h1>Black Art Guide calendar</h1>
+    <p class="lede">Black art shows in New York and Los Angeles, from Ty Ahmad-Taylor's monthly
+      <a href="https://tyahma.substack.com">Black Art Guide</a>. Browse what's on, or
+      <a href="#subscribe">add it to your own calendar</a> so new shows appear by themselves.</p>
+  </header>
 
-  <div class="cards">
-    <section class="card" data-file="new-york.ics">
-      <h2>New York</h2>
-      <a class="btn primary" data-kind="google" href="#">Add to Google Calendar</a>
-      <a class="btn" data-kind="webcal" href="#">Add to Apple or Outlook</a>
-      <button class="btn" data-kind="copy" type="button">Copy calendar link</button>
-    </section>
-    <section class="card" data-file="los-angeles.ics">
-      <h2>Los Angeles</h2>
-      <a class="btn primary" data-kind="google" href="#">Add to Google Calendar</a>
-      <a class="btn" data-kind="webcal" href="#">Add to Apple or Outlook</a>
-      <button class="btn" data-kind="copy" type="button">Copy calendar link</button>
-    </section>
+  <div class="toolbar ui">
+    <div class="seg" role="group" aria-label="City">
+      <button type="button" data-city="all" aria-pressed="true">Both cities</button>
+      <button type="button" data-city="New York" aria-pressed="false">New York</button>
+      <button type="button" data-city="Los Angeles" aria-pressed="false">Los Angeles</button>
+    </div>
+    <div class="monthnav">
+      <button class="iconbtn" type="button" id="prev" aria-label="Previous month">‹</button>
+      <h2 id="monthTitle"></h2>
+      <button class="iconbtn" type="button" id="next" aria-label="Next month">›</button>
+      <button class="todaybtn" type="button" id="today">Today</button>
+    </div>
+    <div class="seg" role="group" aria-label="View">
+      <button type="button" data-view="month" aria-pressed="true">Month</button>
+      <button type="button" data-view="list" aria-pressed="false">List</button>
+    </div>
   </div>
 
-  <div class="help">
-    <h3>Google Calendar</h3>
-    Tap "Add to Google Calendar" and confirm. New shows can take up to a day to appear, because Google checks for updates on its own schedule.
-    <h3>iPhone, iPad and Mac</h3>
-    Tap "Add to Apple or Outlook" and choose Subscribe.
-    <h3>Outlook and other calendar apps</h3>
-    Tap "Copy calendar link", then in your calendar app choose "Add calendar", then "From internet" or "Subscribe", and paste the link.
-    <h3>A ★ next to a show</h3>
-    Means Ty has seen it and recommends it.
-  </div>
-</main>
+  <main id="view"></main>
+
+  <section class="sub" id="subscribe">
+    <h2>Subscribe</h2>
+    <p class="lede" style="margin:0">Add a city to Google, Apple or Outlook Calendar. Each show appears as one all-day event for its whole run, and the calendar updates itself when a new guide comes out.</p>
+    <div class="cards">
+      <section class="card" data-file="new-york.ics">
+        <h3>New York</h3>
+        <a class="btn primary" data-kind="google" href="#">Add to Google Calendar</a>
+        <a class="btn" data-kind="webcal" href="#">Add to Apple or Outlook</a>
+        <button class="btn" data-kind="copy" type="button">Copy calendar link</button>
+      </section>
+      <section class="card" data-file="los-angeles.ics">
+        <h3>Los Angeles</h3>
+        <a class="btn primary" data-kind="google" href="#">Add to Google Calendar</a>
+        <a class="btn" data-kind="webcal" href="#">Add to Apple or Outlook</a>
+        <button class="btn" data-kind="copy" type="button">Copy calendar link</button>
+      </section>
+    </div>
+    <p class="help"><strong>Google Calendar:</strong> new shows can take up to a day to appear, because Google checks for updates on its own schedule.
+      <strong>Outlook and others:</strong> copy the link, then choose "Add calendar", then "From internet" or "Subscribe", and paste it.</p>
+  </section>
+
+  <footer>
+    ★ means Ty has seen the show and recommends it. Have I missed anything?
+    <a href="https://tyahma.substack.com">Read the monthly guide and let me know.</a>
+  </footer>
+</div>
+
+<dialog id="detail" aria-labelledby="dTitle">
+  <form method="dialog"><button class="todaybtn close" aria-label="Close">Close</button></form>
+  <div id="dBody"></div>
+</dialog>
+
 <script>
+(function () {
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const view = document.getElementById('view');
+  const title = document.getElementById('monthTitle');
+  let shows = [], city = 'all', mode = 'month';
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let cur = new Date(today.getFullYear(), today.getMonth(), 1);
+
+  try { const s = localStorage.getItem('bag-city'); if (s) city = s; } catch (e) {}
+  if (window.matchMedia('(max-width: 600px)').matches) mode = 'list';
+
+  const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const fmt = d => d.getDate() + ' ' + SHORT[d.getMonth()] + (d.getFullYear() !== today.getFullYear() ? ' ' + d.getFullYear() : '');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const cls = s => s.city === 'New York' ? 'ny' : 'la';
+  const dayMs = 864e5;
+  const daysBetween = (a, b) => Math.round((b - a) / dayMs);
+
+  function visible() { return shows.filter(s => city === 'all' || s.city === city); }
+  function datesText(s) {
+    if (s.start_known === false) return 'Until ' + fmt(s._e);
+    if (s.open_end) return 'From ' + fmt(s._s) + ', no closing date announced';
+    if (+s._s === +s._e) return fmt(s._s);
+    return fmt(s._s) + ' – ' + fmt(s._e);
+  }
+
+  function setPressed(attr, val) {
+    document.querySelectorAll('[data-' + attr + ']').forEach(b => b.setAttribute('aria-pressed', b.dataset[attr] === val));
+  }
+
+  function render() {
+    setPressed('city', city); setPressed('view', mode);
+    title.textContent = MONTHS[cur.getMonth()] + ' ' + cur.getFullYear();
+    if (mode === 'month') renderMonth(); else renderList();
+  }
+
+  function renderMonth() {
+    const first = new Date(cur.getFullYear(), cur.getMonth(), 1);
+    const last = new Date(cur.getFullYear(), cur.getMonth() + 1, 0);
+    const start = new Date(first.getFullYear(), first.getMonth(), 1 - first.getDay());
+    const list = visible();
+    const chip = (s, kind) => '<button type="button" class="chip ' + cls(s) + (kind === 'closes' ? ' closes' : '') + '" data-i="' + s._i +
+      '" title="' + esc((kind === 'closes' ? 'Last day: ' : 'Opens: ') + s.title + ' · ' + (s.venue || s.city)) + '">' +
+      esc(s.title) + (s.stars ? ' ★' : '') + '</button>';
+    let html = '<div class="grid ui"><div class="dow">' + DOW.map(d => '<div>' + d + '</div>').join('') + '</div>';
+    for (let w = new Date(start); w <= last; w = new Date(w.getFullYear(), w.getMonth(), w.getDate() + 7)) {
+      html += '<div class="week">';
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(w.getFullYear(), w.getMonth(), w.getDate() + i);
+        const opens = list.filter(s => s.start_known !== false && +s._s === +d);
+        const closes = list.filter(s => !s.open_end && +s._e === +d && +s._s !== +d);
+        const items = opens.map(s => chip(s, 'opens')).concat(closes.map(s => chip(s, 'closes')));
+        const c = 'day' + (d.getMonth() !== cur.getMonth() ? ' out' : '') + (+d === +today ? ' today' : '');
+        html += '<div class="' + c + '"><span class="num">' + d.getDate() + '</span>' + items.slice(0, 3).join('') +
+          (items.length > 3 ? '<button type="button" class="more" data-more="1">+' + (items.length - 3) + ' more</button>' : '') + '</div>';
+      }
+      html += '</div>';
+    }
+    html += '</div><div class="legend ui"><span class="chip ny">Opens</span><span class="chip ny closes">Last day</span>' +
+      '<span>Tap a show for details. Everything on view this month is listed below.</span></div>';
+    view.innerHTML = html;
+    const below = document.createElement('div');
+    view.appendChild(below);
+    renderList(below);
+  }
+
+  function card(s, flag) {
+    return '<button type="button" class="show" data-i="' + s._i + '"><span class="t">' + esc(s.title) + (s.stars ? ' ★' : '') + '</span>' +
+      '<span class="meta"><span class="pill ' + cls(s) + '">' + esc(s.city) + '</span>' +
+      (flag ? '<span class="pill flag">' + flag + '</span>' : '') +
+      '<span>' + esc([s.venue, s.hood].filter(Boolean).join(', ')) + '</span><span>' + esc(datesText(s)) + '</span></span></button>';
+  }
+
+  function renderList(target) {
+    const first = new Date(cur.getFullYear(), cur.getMonth(), 1);
+    const last = new Date(cur.getFullYear(), cur.getMonth() + 1, 0);
+    const list = visible().filter(s => s._s <= last && s._e >= first);
+    const opening = list.filter(s => s._s >= first && s.start_known !== false).sort((a, b) => a._s - b._s);
+    const closing = list.filter(s => s._s < first && !s.open_end && s._e <= last).sort((a, b) => a._e - b._e);
+    const onview = list.filter(s => !opening.includes(s) && !closing.includes(s)).sort((a, b) => a._e - b._e);
+    const soon = s => { const n = daysBetween(today, s._e); return n >= 0 && n <= 14 && !s.open_end ? 'Closing soon' : ''; };
+    let html = '<div class="list">';
+    if (closing.length) html += '<h3>Closing in ' + MONTHS[cur.getMonth()] + '</h3>' + closing.map(s => card(s, soon(s))).join('');
+    if (opening.length) html += '<h3>Opening in ' + MONTHS[cur.getMonth()] + '</h3>' + opening.map(s => card(s, soon(s))).join('');
+    if (onview.length) html += '<h3>On view all month</h3>' + onview.map(s => card(s, '')).join('');
+    if (!list.length) html += '<p class="empty">No shows listed for this month yet.</p>';
+    (target || view).innerHTML = html + '</div>';
+  }
+
+  const dlg = document.getElementById('detail');
+  function openDetail(i) {
+    const s = shows[i];
+    const links = [];
+    if (s.show_link) links.push('<a href="' + esc(s.show_link) + '" target="_blank" rel="noopener">Show details</a>');
+    if (s.instagram) links.push('<a href="' + esc(s.instagram) + '" target="_blank" rel="noopener">Instagram</a>');
+    links.push('<a href="' + esc(s.post_link) + '" target="_blank" rel="noopener">Read the ' + esc(s.post_title) + '</a>');
+    document.getElementById('dBody').innerHTML =
+      '<span class="pill ' + cls(s) + ' ui">' + esc(s.city) + '</span>' +
+      '<h3 id="dTitle">' + esc(s.title) + '</h3>' +
+      '<p class="meta">' + esc([s.venue, s.hood].filter(Boolean).join(', ')) + '</p>' +
+      '<p class="meta">' + esc(datesText(s)) + '</p>' +
+      (s.stars ? '<p>★ Ty has seen this show and ' + (s.stars > 1 ? 'highly recommends' : 'recommends') + ' it.</p>' : '') +
+      (s.tags.length ? '<p class="meta">' + esc(s.tags.join('; ')) + '</p>' : '') +
+      (s.note ? '<p>' + esc(s.note) + '</p>' : '') +
+      '<div class="links">' + links.join('') + '</div>';
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  view.addEventListener('click', e => {
+    if (e.target.closest('[data-more]')) { mode = 'list'; render(); return; }
+    const b = e.target.closest('[data-i]'); if (b) openDetail(+b.dataset.i); });
+
+  document.querySelectorAll('[data-city]').forEach(b => b.addEventListener('click', () => {
+    city = b.dataset.city; try { localStorage.setItem('bag-city', city); } catch (e) {} render();
+  }));
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.view; render(); }));
+  document.getElementById('prev').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() - 1, 1); render(); };
+  document.getElementById('next').onclick = () => { cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); render(); };
+  document.getElementById('today').onclick = () => { cur = new Date(today.getFullYear(), today.getMonth(), 1); render(); };
+
+  // subscribe buttons
   const base = new URL('.', location.href);
-  document.querySelectorAll('.card').forEach(card => {
-    const https = new URL(card.dataset.file, base).href;
+  document.querySelectorAll('.card').forEach(c => {
+    const https = new URL(c.dataset.file, base).href;
     const webcal = https.replace(/^https?:/, 'webcal:');
-    card.querySelector('[data-kind=google]').href =
-      'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(webcal);
-    card.querySelector('[data-kind=webcal]').href = webcal;
-    const copy = card.querySelector('[data-kind=copy]');
+    c.querySelector('[data-kind=google]').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(webcal);
+    c.querySelector('[data-kind=webcal]').href = webcal;
+    const copy = c.querySelector('[data-kind=copy]');
     copy.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(https); copy.textContent = 'Copied!'; }
-      catch (e) { prompt('Copy this link:', https); }
+      catch (e) { window.prompt('Copy this link:', https); }
       setTimeout(() => copy.textContent = 'Copy calendar link', 2000);
     });
   });
+
+  fetch('shows.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
+    shows = data.map((s, i) => {
+      const e = s.open_end ? new Date(today.getFullYear() + 1, 11, 31) : parse(s.end);
+      return Object.assign(s, { _i: i, _s: parse(s.start), _e: e });
+    });
+    render();
+  }).catch(() => { view.innerHTML = '<p class="empty">The calendar could not be loaded. Please try again later.</p>'; });
+  render();
+})();
 </script>
 </body>
 </html>
