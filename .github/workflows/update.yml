@@ -22,12 +22,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install beautifulsoup4==4.12.3
-      - run: python bag_calendar.py --offline   # Substack blocks GitHub's servers; new posts are added to posts/
+      - run: python bag_calendar.py --offline --images   # Substack blocks GitHub's servers; new posts are added to posts/
       - name: Save changes
         run: |
           git config user.name "calendar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add posts docs skipped-lines.txt
+          git add posts docs skipped-lines.txt images.json
           if git diff --cached --quiet; then
             echo "No changes."
           else

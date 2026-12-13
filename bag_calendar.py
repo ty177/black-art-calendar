@@ -13,6 +13,7 @@ import html
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from xml.etree import ElementTree
@@ -414,6 +415,56 @@ def build_ics(city_key, shows, stamp):
     return "\r\n".join(fold(line) for line in out) + "\r\n"
 
 
+# ---------------------------------------------------------------- images
+
+IMAGES_FILE = ROOT / "images.json"
+META_RE = re.compile(r"<meta\b[^>]*>", re.I)
+
+
+def find_preview_image(url):
+    """Return the page's own share image (og:image / twitter:image), or ''."""
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                      "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+        "Accept": "text/html,*/*"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        page = resp.read(600_000).decode("utf-8", "replace")
+    found = {}
+    for tag in META_RE.findall(page):
+        key = re.search(r'(?:property|name)\s*=\s*["\']([^"\']+)', tag, re.I)
+        val = re.search(r'content\s*=\s*["\']([^"\']+)', tag, re.I)
+        if key and val:
+            found.setdefault(key.group(1).lower(), html.unescape(val.group(1)).strip())
+    img = (found.get("og:image") or found.get("og:image:url")
+           or found.get("og:image:secure_url") or found.get("twitter:image") or "")
+    if img:
+        img = urllib.parse.urljoin(url, img)
+    return img if img.startswith("https://") else ""
+
+
+def update_images(shows):
+    """Look up a preview image for each show page not looked up yet."""
+    try:
+        cache = json.loads(IMAGES_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cache = {}
+    looked = 0
+    for s in shows:
+        url = s["show_link"]
+        if not url or url in cache or "instagram.com" in url:
+            continue
+        try:
+            cache[url] = find_preview_image(url)
+        except Exception as e:          # site down or blocking: try again next run
+            print(f"  no image for {url}: {e}")
+            continue
+        looked += 1
+    if looked:
+        IMAGES_FILE.write_text(json.dumps(cache, indent=1, sort_keys=True), encoding="utf-8")
+    print(f"Looked up {looked} new image(s); {sum(1 for v in cache.values() if v)} known.")
+    return cache
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -425,6 +476,12 @@ def main():
     for post in posts:
         shows.extend(parse_post(post, problems))
     shows = merge(shows)
+
+    images = {}
+    if "--images" in sys.argv:
+        images = update_images(shows)
+    elif IMAGES_FILE.exists():
+        images = json.loads(IMAGES_FILE.read_text(encoding="utf-8"))
 
     DOCS_DIR.mkdir(exist_ok=True)
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -454,6 +511,7 @@ def main():
                      if not re.fullmatch(r"new[\s!\-ish]*", t, re.I)],
             "note": s["note"], "show_link": s["show_link"],
             "instagram": s["instagram"], "post_title": s["post_title"],
+            "image": images.get(s["show_link"], ""),
             "post_link": s["post_link"],
         })
     new_json = json.dumps(export, ensure_ascii=False, indent=1)
