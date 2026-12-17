@@ -20,3 +20,7 @@ How it works:
 Writing tips for the newsletter so shows are picked up:
 `Artist: Title at Venue (6 Nov-19 Dec)`. Dates like `until 3 Jan 2027`,
 `1-31 Oct` and `24 Apr-ongoing` also work.
+
+Opening days: `venues.json` lists each venue's weekly closed days and holiday
+closures (0=Sunday ... 6=Saturday). The month view leaves gaps on closed days.
+Galleries not listed there are assumed to be open Tuesday to Saturday.

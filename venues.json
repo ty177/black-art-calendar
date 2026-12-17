@@ -1,0 +1,31 @@
+{
+ "_help": "Weekly closed days and holiday closures for each venue. Days: 0=Sunday ... 6=Saturday. 'match' is text found in the venue name in the guide (first match wins, so specific names come first). Dates are YYYY-MM-DD. 'open' lists one-off days a venue opens on a normally closed day.",
+ "default_gallery": {"closed": [0, 1], "note": "Usual gallery hours (Tuesday to Saturday). Not yet confirmed with the gallery, so check before visiting."},
+ "venues": [
+  {"city": "New York", "match": "MoMA PS1", "closed": [2, 3], "closed_dates": ["2026-11-26", "2026-12-25", "2027-01-01", "2027-11-25"], "source": "https://www.momaps1.org/visit", "checked": "2026-12-17"},
+  {"city": "New York", "match": "PS1", "closed": [2, 3], "closed_dates": ["2026-11-26", "2026-12-25", "2027-01-01", "2027-11-25"], "source": "https://www.momaps1.org/visit", "checked": "2026-12-17"},
+  {"city": "New York", "match": "MoMA", "closed": [], "closed_dates": ["2026-11-26", "2026-12-25", "2026-12-26", "2027-11-25"], "source": "https://www.moma.org/visit/", "checked": "2026-12-17"},
+  {"city": "New York", "match": "Museum of Modern Art", "closed": [], "closed_dates": ["2026-11-26", "2026-12-25", "2026-12-26", "2027-11-25"], "source": "https://www.moma.org/visit/", "checked": "2026-12-17"},
+  {"city": "New York", "match": "Studio Museum", "closed": [1, 2], "source": "https://studiomuseum.org/visit", "checked": "2026-12-17"},
+  {"city": "New York", "match": "New Museum", "closed": [1], "closed_dates": ["2026-12-25", "2027-01-01"], "source": "https://www.newmuseum.org/visit", "checked": "2026-12-17"},
+  {"city": "New York", "match": "Drawing Center", "closed": [1, 2], "source": "https://drawingcenter.org/visit", "checked": "2026-12-17"},
+  {"city": "New York", "match": "Wooster", "closed": [0, 1], "closed_ranges": [["2026-12-24", "2027-01-04"]], "source": "https://www.hauserwirth.com/locations/new-york-wooster-street/", "checked": "2026-12-17"},
+  {"city": "New York", "match": "Southern Guild", "closed": [0, 1], "closed_dates": ["2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-05-31"], "source": "https://southernguild.com/contact", "checked": "2026-12-17"},
+  {"city": "Los Angeles", "match": "Broad", "closed": [1], "closed_dates": ["2026-11-26", "2026-12-25", "2027-11-25"], "source": "https://www.thebroad.org/visit", "checked": "2026-12-17"},
+  {"city": "Los Angeles", "match": "Art & Practice", "unknown": true},
+  {"city": "Los Angeles", "match": "Art + Practice", "unknown": true},
+  {"city": "Los Angeles", "match": "CAAM", "closed": [1], "closed_dates": ["2026-11-26", "2026-12-25", "2027-01-01", "2027-11-25"], "open": ["2027-01-18"], "source": "https://caamuseum.org/visit/hours-directions", "checked": "2026-12-17"},
+  {"city": "Los Angeles", "match": "Hammer", "closed": [1], "closed_dates": ["2026-11-26", "2026-12-25", "2027-01-01", "2027-07-04", "2027-11-25"], "source": "https://hammer.ucla.edu/visit", "checked": "2026-12-17"},
+  {"city": "Los Angeles", "match": "LACMA", "closed": [3], "source": "https://www.lacma.org/visit", "checked": "2026-12-17"},
+  {"city": "Los Angeles", "match": "Huntington", "closed": [2], "closed_dates": ["2026-12-24", "2026-12-25", "2027-01-01"], "open": ["2026-12-22", "2026-12-29"], "source": "https://www.huntington.org/plan-your-visit", "checked": "2026-12-17"},
+  {"city": "Los Angeles", "match": "Hauser & Wirth", "closed": [1], "closed_dates": ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"], "source": "https://www.hauserwirth.com/locations/10069-hauser-wirth-los-angeles/", "checked": "2026-12-17"},
+  {"city": "Los Angeles", "match": "Hauser + Wirth", "closed": [1], "closed_dates": ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"], "source": "https://www.hauserwirth.com/locations/10069-hauser-wirth-los-angeles/", "checked": "2026-12-17"},
+  {"city": "Los Angeles", "match": "MOCA", "unknown": true},
+  {"city": "Los Angeles", "match": "Getty", "unknown": true},
+  {"city": "New York", "match": "Whitney", "unknown": true},
+  {"city": "New York", "match": "Guggenheim", "unknown": true},
+  {"city": "New York", "match": "Metropolitan Museum", "unknown": true},
+  {"city": "New York", "match": "Brooklyn Museum", "unknown": true},
+  {"city": "New York", "match": "ICP", "unknown": true}
+ ]
+}

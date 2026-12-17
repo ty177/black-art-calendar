@@ -363,6 +363,8 @@ def describe(s):
         lines.append(s["note"])
     if s["open_end"]:
         lines.append("No closing date announced.")
+    if s.get("hours"):
+        lines.append(open_days_text(s["hours"]) + ". " + s["hours"]["note"])
     if s["show_link"]:
         lines.append(f"Show details: {s['show_link']}")
     if s["instagram"]:
@@ -465,6 +467,68 @@ def update_images(shows):
     return cache
 
 
+# ---------------------------------------------------------------- opening days
+
+DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+MUSEUM_WORDS = re.compile(r"museum|moma|gallery of art|foundation|center|centre|library|institute|"
+                          r"collection|whitney|guggenheim|getty|lacma|moca|broad|hammer|caam|icp", re.I)
+
+
+def load_venues():
+    try:
+        return json.loads((ROOT / "venues.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"venues": []}
+
+
+def venue_hours(show, venues):
+    """Return the opening-day rules for a show's venue, or None if unknown."""
+    name = show["venue"] or show["title"]
+    city = CITIES[show["city"]]["name"]
+    for v in venues.get("venues", []):
+        if v.get("city") in (None, city) and v["match"].lower() in name.lower():
+            if v.get("unknown"):
+                return None
+            closed = v.get("closed", [])
+            dates = list(v.get("closed_dates", []))
+            for a, b in v.get("closed_ranges", []):
+                d, end = dt.date.fromisoformat(a), dt.date.fromisoformat(b)
+                while d <= end:
+                    dates.append(d.isoformat())
+                    d += dt.timedelta(days=1)
+            return {"closed": closed, "closed_dates": sorted(set(dates)),
+                    "open_dates": v.get("open", []), "source": v.get("source", ""),
+                    "note": v.get("note", "Opening days from the venue's website, checked "
+                                 + dt.date.fromisoformat(v.get("checked", "2026-12-17")).strftime("%-d %b %Y") + ".")}
+    default = venues.get("default_gallery")
+    if default and show["venue"] and not MUSEUM_WORDS.search(show["venue"]):
+        return {"closed": default["closed"], "closed_dates": [], "open_dates": [],
+                "source": "", "note": default["note"]}
+    return None
+
+
+def open_days_text(h):
+    if not h or not h["closed"]:
+        return "Open every day" if h else ""
+    open_days = [i for i in range(7) if i not in h["closed"]]
+    runs, start = [], None
+    order = open_days[:]
+    # print as ranges in week order starting Monday
+    first = (max(h["closed"]) + 1) % 7
+    week = [(first + i) % 7 for i in range(7)]
+    seq = [d for d in week if d in order]
+    groups, cur = [], []
+    for d in seq:
+        if cur and week.index(d) != week.index(cur[-1]) + 1:
+            groups.append(cur)
+            cur = []
+        cur.append(d)
+    if cur:
+        groups.append(cur)
+    parts = [DAY_NAMES[g[0]] if len(g) == 1 else f"{DAY_NAMES[g[0]]}–{DAY_NAMES[g[-1]]}" for g in groups]
+    return "Open " + ", ".join(parts)
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -476,6 +540,10 @@ def main():
     for post in posts:
         shows.extend(parse_post(post, problems))
     shows = merge(shows)
+
+    venues = load_venues()
+    for s_ in shows:
+        s_["hours"] = venue_hours(s_, venues)
 
     images = {}
     if "--images" in sys.argv:
@@ -512,6 +580,7 @@ def main():
             "note": s["note"], "show_link": s["show_link"],
             "instagram": s["instagram"], "post_title": s["post_title"],
             "image": images.get(s["show_link"], ""),
+            "hours": s["hours"], "hours_text": open_days_text(s["hours"]),
             "post_link": s["post_link"],
         })
     new_json = json.dumps(export, ensure_ascii=False, indent=1)

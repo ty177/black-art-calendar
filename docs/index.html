@@ -38,6 +38,7 @@
   .todaybtn { border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:999px; padding:9px 14px; font:600 14px/1 system-ui, sans-serif; cursor:pointer; }
 
   /* month grid */
+  .legend { font:13px/1.5 system-ui, sans-serif; color:var(--muted); margin:10px 2px 0; }
   .tl { border:1px solid var(--line); border-radius:12px; background:var(--card); overflow:hidden; }
   .tl-row { display:grid; grid-template-columns:minmax(170px, 260px) 1fr; border-top:1px solid var(--line); align-items:center; }
   .tl-row.head { border-top:0; background:var(--soft); }
@@ -58,6 +59,9 @@
             font:600 11px/22px system-ui, sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0 1px; }
   .tl-bar.ny { background:var(--ny); color:#fff; } .tl-bar.la { background:var(--la); color:#fff; }
   @media (prefers-color-scheme: dark) { .tl-bar.ny, .tl-bar.la { color:#151413; } }
+  .tl-run { position:relative; height:0; border-top:2px dotted var(--muted); opacity:.55; pointer-events:none; }
+  .tl-bar.gap-l { border-top-left-radius:2px; border-bottom-left-radius:2px; }
+  .tl-bar.gap-r { border-top-right-radius:2px; border-bottom-right-radius:2px; }
   .tl-bar.cont-l { border-top-left-radius:0; border-bottom-left-radius:0; margin-left:0; }
   .tl-bar.cont-r { border-top-right-radius:0; border-bottom-right-radius:0; margin-right:0; }
   .tl-bar:focus-visible, .tl-label:focus-visible { outline:2px solid var(--fg); }
@@ -213,6 +217,14 @@
     if (mode === 'month') renderMonth(); else renderList();
   }
 
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  function isOpen(s, d) {
+    const h = s.hours; if (!h) return true;
+    const k = iso(d);
+    if (h.open_dates.includes(k)) return true;
+    return !h.closed.includes(d.getDay()) && !h.closed_dates.includes(k);
+  }
+
   function renderMonth() {
     const first = new Date(cur.getFullYear(), cur.getMonth(), 1);
     const last = new Date(cur.getFullYear(), cur.getMonth() + 1, 0);
@@ -232,15 +244,29 @@
       if (city === 'all') html += '<div class="tl-city ' + (c === 'New York' ? 'ny' : 'la') + '">' + c + '</div>';
       rows.forEach(s => {
         const a = s._s < first ? 1 : s._s.getDate(), b = s._e > last ? n : s._e.getDate();
-        const bc = 'tl-bar ' + cls(s) + (s._s < first ? ' cont-l' : '') + (s._e > last ? ' cont-r' : '');
+        // split the run into the days the venue is open
+        const segs = []; let segStart = null;
+        for (let d = a; d <= b + 1; d++) {
+          const open = d <= b && isOpen(s, new Date(cur.getFullYear(), cur.getMonth(), d));
+          if (open && segStart === null) segStart = d;
+          if (!open && segStart !== null) { segs.push([segStart, d - 1]); segStart = null; }
+        }
+        const longest = segs.reduce((m, g) => (g[1] - g[0] > m[1] - m[0] ? g : m), [0, -1]);
+        let bars = '<div class="tl-run" style="grid-column:' + a + ' / ' + (b + 1) + ';grid-row:1"></div>';
+        segs.forEach(g => {
+          const bc = 'tl-bar ' + cls(s) +
+            (g[0] === a && s._s < first ? ' cont-l' : (g[0] !== a ? ' gap-l' : '')) +
+            (g[1] === b && s._e > last ? ' cont-r' : (g[1] !== b ? ' gap-r' : ''));
+          const label = (g === longest && g[1] - g[0] >= 4) ? esc(datesText(s)) : '';
+          bars += '<button type="button" class="' + bc + '" data-i="' + s._i + '" style="grid-column:' + g[0] + ' / ' + (g[1] + 1) +
+            ';grid-row:1" title="' + esc(s.title + ' · ' + datesText(s) + (s.hours_text ? ' · ' + s.hours_text : '')) + '">' + label + '</button>';
+        });
         html += '<div class="tl-row"><button type="button" class="tl-label" data-i="' + s._i + '"><span class="t">' + esc(s.title) + (s.stars ? ' ★' : '') +
           '</span><span class="v">' + esc([s.venue, s.hood].filter(Boolean).join(', ')) + '</span></button>' +
-          '<div class="tl-track" style="' + cols + '"><div class="tl-days" style="' + cols + '">' + bg + '</div>' +
-          '<button type="button" class="' + bc + '" data-i="' + s._i + '" style="grid-column:' + a + ' / ' + (b + 1) + '" title="' + esc(s.title + ' · ' + datesText(s)) + '">' +
-          esc(datesText(s)) + '</button></div></div>';
+          '<div class="tl-track" style="' + cols + '"><div class="tl-days" style="' + cols + '">' + bg + '</div>' + bars + '</div></div>';
       });
     });
-    html += '</div>';
+    html += '</div><p class="legend ui">Solid bars are days the venue is open. Dotted gaps are days it\'s closed, including holidays where the venue lists them. Opening days for galleries we haven\'t confirmed are their usual Tuesday to Saturday, so check before visiting.</p>';
     if (!list.length) html += '<p class="empty">No shows listed for this month yet.</p>';
     view.innerHTML = html;
   }
@@ -283,6 +309,9 @@
       '<h3 id="dTitle">' + esc(s.title) + '</h3>' +
       '<p class="meta">' + esc([s.venue, s.hood].filter(Boolean).join(', ')) + '</p>' +
       '<p class="meta">' + esc(datesText(s)) + '</p>' +
+      (s.hours ? '<p class="meta">' + esc(s.hours_text) + (s.hours.closed_dates.length ? ', closed some holidays' : '') + '. ' + esc(s.hours.note) +
+        (s.hours.source ? ' <a href="' + esc(s.hours.source) + '" target="_blank" rel="noopener">Hours</a>' : '') + '</p>'
+        : '<p class="meta">Check the venue\'s opening days before visiting.</p>') +
       (s.stars ? '<p>★ Ty has seen this show and ' + (s.stars > 1 ? 'highly recommends' : 'recommends') + ' it.</p>' : '') +
       (s.tags.length ? '<p class="meta">' + esc(s.tags.join('; ')) + '</p>' : '') +
       (s.note ? '<p>' + esc(s.note) + '</p>' : '') +
